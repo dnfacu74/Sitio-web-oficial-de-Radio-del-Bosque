@@ -940,8 +940,9 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 #radioPlayer { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .radio-shell-content { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--bg-primary); }
 </style>
+<link rel="stylesheet" href="css/navidad.css">
 </head>
-<body>
+<body class="rb-navidad">
 <iframe class="radio-shell-content" id="radioContent" name="radio-content" title="Sitio web de Radio del Bosque" allow="autoplay" src="radio-site.html"></iframe>
 <audio id="radioPlayer" preload="auto" src="https://radios.solumedia.com/6060/stream" aria-label="Transmisión de Radio del Bosque"></audio>
 <script>
@@ -1051,5 +1052,7 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
   if (requestedPage && allowedPages.has(requestedPage)) frame.src = requestedPage;
 })();
 </script>
+
+<div class="rb-xmas-snow" aria-hidden="true"><span>❄</span><span>❅</span><span>❄</span><span>❅</span><span>❄</span><span>❅</span></div>
 </body>
 </html>

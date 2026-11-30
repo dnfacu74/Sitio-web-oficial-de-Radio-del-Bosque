@@ -1,0 +1,38 @@
+/* EDICION NAVIDENA RADIO DEL BOSQUE - aplicar como hoja adicional */
+:root {
+ --rb-xmas-red:#b51f32; --rb-xmas-red2:#e33b48; --rb-xmas-gold:#e5bd73;
+}
+body.rb-navidad {
+ background-image: radial-gradient(circle at 10% 10%,rgba(181,31,50,.10),transparent 28%),radial-gradient(circle at 90% 22%,rgba(229,189,115,.09),transparent 25%);
+}
+.rb-navidad .header { border-bottom:1px solid rgba(229,189,115,.35); box-shadow:0 5px 25px rgba(181,31,50,.12); }
+.rb-navidad .header__logo,.rb-navidad .hero__logo-top { border-color:var(--rb-xmas-red2); box-shadow:0 0 22px rgba(181,31,50,.25); }
+.rb-navidad .btn-primary { background:linear-gradient(135deg,var(--rb-xmas-red2),#7d1526); box-shadow:0 0 18px rgba(181,31,50,.28); }
+.rb-navidad .btn-primary:hover { box-shadow:0 0 30px rgba(227,59,72,.45); }
+.rb-navidad .btn-gold { background:linear-gradient(135deg,var(--rb-xmas-gold),#b88743); }
+.rb-navidad .section-title .text-accent,.rb-navidad .about-title .text-accent { color:#df5260; }
+.rb-navidad .divider { background:linear-gradient(90deg,#b51f32,#e5bd73,#246b45); }
+.rb-navidad .program-card,.rb-navidad .contact-card,.rb-navidad .live-video,.rb-navidad .radio-player-widget { border-color:rgba(229,189,115,.28); }
+.rb-navidad .program-card:hover,.rb-navidad .contact-card:hover { border-color:var(--rb-xmas-red2); }
+.rb-navidad .footer { border-top:2px solid rgba(229,189,115,.35); background-image:radial-gradient(circle at 20% 0%,rgba(181,31,50,.12),transparent 40%); }
+/* Guirnalda luminosa superior discreta */
+.rb-navidad .header:before { content:""; position:absolute; left:0; right:0; top:0; height:5px; background:repeating-linear-gradient(90deg,#b51f32 0 18px,#e5bd73 18px 36px,#246b45 36px 54px); opacity:.85; }
+/* Copos decorativos ligeros: desactivar con prefers-reduced-motion */
+.rb-xmas-snow { position:fixed; inset:0; pointer-events:none; z-index:9999; overflow:hidden; }
+.rb-xmas-snow span { position:absolute; top:-10vh; color:#fff; text-shadow:0 0 8px rgba(255,255,255,.5); opacity:.65; animation:rbSnowfall linear infinite; }
+.rb-xmas-snow span:nth-child(1){left:8%;animation-duration:15s;font-size:13px}
+.rb-xmas-snow span:nth-child(2){left:22%;animation-duration:19s;animation-delay:4s;font-size:18px}
+.rb-xmas-snow span:nth-child(3){left:37%;animation-duration:17s;animation-delay:2s;font-size:11px}
+.rb-xmas-snow span:nth-child(4){left:55%;animation-duration:21s;animation-delay:6s;font-size:16px}
+.rb-xmas-snow span:nth-child(5){left:71%;animation-duration:16s;animation-delay:1s;font-size:12px}
+.rb-xmas-snow span:nth-child(6){left:89%;animation-duration:20s;animation-delay:3s;font-size:20px}
+@keyframes rbSnowfall { to { transform:translateY(115vh) rotate(360deg); } }
+@media(prefers-reduced-motion:reduce){.rb-xmas-snow span{animation:none;display:none}}
+/* Gorro de Santa para el logo del encabezado: pseudo-elemento decorativo */
+.rb-navidad .header__brand { position:relative; }
+.rb-navidad .header__brand:after { content:""; position:absolute; left:27px; top:-17px; width:27px; height:20px; background:#c52236; border-radius:80% 10% 0 0; transform:rotate(-28deg); box-shadow:inset -4px -2px rgba(0,0,0,.12); z-index:2; }
+.rb-navidad .header__brand:before { content:""; position:absolute; left:22px; top:0px; width:32px; height:7px; border-radius:5px; background:#fff; transform:rotate(-28deg); z-index:3; box-shadow:0 1px 2px #aaa; }
+.rb-navidad .header__brand-text { text-shadow:0 1px 10px rgba(181,31,50,.15); }
+/* Logo navideño oficial suministrado: imagen con gorro de Santa integrado */
+.rb-navidad .header__brand:before,.rb-navidad .header__brand:after { content:none !important; display:none !important; }
+.rb-navidad .header__logo,.rb-navidad .hero__logo-top,.rb-navidad .footer__logo { object-fit:contain; background:#fff; }

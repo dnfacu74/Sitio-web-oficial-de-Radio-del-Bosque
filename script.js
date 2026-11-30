@@ -1,21 +1,13 @@
-// Distribuye destellos sobre las guirnaldas de la imagen de referencia.
 (() => {
-  const layer = document.querySelector('.twinkles');
-  if (!layer) return;
-  // Coordenadas porcentuales adaptadas al diseño original 1672 x 941.
-  const points = [
-    [5,1],[12,9],[18,12],[24,10],[31,12],[39,9],[47,7],[53,7],[61,9],[69,10],[77,8],[85,10],[93,7],[98,2],
-    [2,15],[7,23],[12,18],[18,15],[26,12],[36,10],[44,12],[56,11],[65,12],[74,14],[83,12],[91,16],[97,19],
-    [1,78],[5,84],[10,89],[15,94],[21,96],[28,97],[72,97],[79,94],[85,91],[91,86],[96,81],[99,75],
-    [48,14],[51,12],[54,15],[57,18],[46,22],[59,23]
-  ];
-  points.forEach(([x,y], i) => {
-    const bulb = document.createElement('i');
-    bulb.className = 'bulb';
-    bulb.style.left = x + '%';
-    bulb.style.top = y + '%';
-    bulb.style.setProperty('--delay', (-((i * 0.37) % 3.8)) + 's');
-    bulb.style.setProperty('--duration', (1.25 + ((i * 17) % 19) / 10) + 's');
-    layer.appendChild(bulb);
-  });
+ const bulbs=document.querySelector('.lights');
+ const positions=Array.from({length:40},(_,i)=>i*9);
+ positions.forEach((deg,i)=>{const b=document.createElement('i');b.className='bulb';const rad=deg*Math.PI/180; b.style.left=(50+50*Math.cos(rad))+'%';b.style.top=(50+50*Math.sin(rad))+'%';b.style.setProperty('--dur',(1.1+(i%7)*.22)+'s');b.style.setProperty('--delay',(-i*.18)+'s');bulbs.appendChild(b);});
+ const menu=document.getElementById('menu'),mb=document.getElementById('menuButton');mb.addEventListener('click',()=>{menu.classList.toggle('open');mb.setAttribute('aria-expanded',menu.classList.contains('open'));});
+ const STREAM_URL=''; // Pegá aquí la URL DIRECTA del streaming MP3/AAC de la emisora.
+ const audio=new Audio();audio.preload='none';const play=document.getElementById('play'),pi=document.getElementById('playIcon'),pa=document.getElementById('pauseIcon'),volume=document.getElementById('volume'),status=document.getElementById('status'),err=document.getElementById('error');
+ audio.volume=Number(volume.value);volume.addEventListener('input',()=>audio.volume=Number(volume.value));
+ play.addEventListener('click',async()=>{if(!STREAM_URL){err.hidden=false;status.textContent='Falta configurar la señal de audio';return;}if(audio.paused){audio.src=STREAM_URL;try{await audio.play();err.hidden=true;}catch(e){err.hidden=false;status.textContent='No se pudo conectar al streaming';}}else audio.pause();});
+ audio.addEventListener('playing',()=>{pi.hidden=true;pa.hidden=false;status.textContent='Streaming en vivo';err.hidden=true;});
+ audio.addEventListener('pause',()=>{pi.hidden=false;pa.hidden=true;status.textContent='Transmisión pausada';});
+ audio.addEventListener('error',()=>{err.hidden=false;status.textContent='Señal no disponible';});
 })();

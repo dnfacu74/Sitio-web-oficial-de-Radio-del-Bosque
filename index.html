@@ -1,18 +1,37 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="es-AR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#031008">
-  <title>Radio del Bosque | Estás en casa</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#031008">
+<title>Radio del Bosque | Estás en casa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="stage" aria-label="Radio del Bosque, edición navideña">
-    <img class="artwork" src="assets/diseno-navideno-radio-del-bosque.png"
-         alt="Radio del Bosque con decoración navideña, guirnaldas luminosas y reproductor en vivo">
-    <div class="twinkles" aria-hidden="true"></div>
-  </main>
-  <script src="script.js"></script>
+<div class="garland garland-top" aria-hidden="true"><div class="wire"></div></div>
+<header class="topbar">
+  <a class="brand" href="#"><img src="images/logo_navidad.jpg" alt=""><span><b>Radio del Bosque</b><small>La Plata · Buenos Aires · Argentina</small></span></a>
+  <button class="menu-button" id="menuButton" aria-expanded="false">☰ MENU</button>
+  <nav class="menu" id="menu"><a href="#inicio">Inicio</a><a href="#player">Escuchar en vivo</a><a href="https://www.instagram.com/radiodelbosque_lp/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/5492216023878" target="_blank" rel="noopener">WhatsApp</a></nav>
+</header>
+<main id="inicio">
+<section class="hero">
+<div class="forest"></div>
+<div class="logo-wreath"><div class="wreath"><div class="lights" aria-hidden="true"></div><img src="images/logo_navidad.jpg" alt="Radio del Bosque"></div></div>
+<div class="live-badge"><span></span> TRANSMISIÓN ACTIVA 24/7</div>
+<h1><span>RADIO DEL</span><strong>BOSQUE</strong></h1>
+<p class="location">LA PLATA · BUENOS AIRES · ARGENTINA</p>
+<p class="tagline">Estás en casa</p>
+<div class="player" id="player">
+<div class="player-top"><span class="onair"><i></i> EN VIVO</span><label class="volume">◖ <input id="volume" type="range" min="0" max="1" step=".05" value=".8" aria-label="Volumen"></label></div>
+<div class="player-main"><button id="play" aria-label="Reproducir"><svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg id="pauseIcon" viewBox="0 0 24 24" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><div><b>Radio del Bosque</b><small id="status">Streaming en vivo</small></div></div>
+<p class="error" id="error" hidden>El reproductor está listo, pero falta configurar la dirección directa del streaming.</p>
+</div>
+</section>
+</main>
+<script src="script.js"></script>
 </body>
 </html>

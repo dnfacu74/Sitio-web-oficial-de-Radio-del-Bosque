@@ -168,7 +168,7 @@ overflow: hidden; padding: 120px 0 80px;
 .hero__background {
 position: absolute; inset: 0;
 background: linear-gradient(135deg, rgba(10, 15, 13, 0.85) 0%, rgba(26, 61, 46, 0.6) 100%),
-url('images/bichos-5.jpg') center/cover no-repeat;
+url('https://radiodelbosquelp.com.ar/images/bichos-5.jpg') center/cover no-repeat;
 z-index: 0;
 }
 .hero__overlay { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 0%, var(--bg-primary) 100%); }
@@ -943,13 +943,47 @@ grid-template-columns: 1fr;
 .staff-card { padding: 36px 20px 32px; }
 .staff-logo { width: 125px; height: 125px; margin-top: 34px; }
 }
+
+/* DECORACIÓN NAVIDEÑA — utiliza las guirnaldas reales de la referencia enviada */
+.garland-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  overflow: hidden;
+}
+.garland-corner {
+  position: absolute;
+  width: clamp(220px, 33vw, 500px);
+  max-width: 52vw;
+  height: auto;
+  opacity: .94;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .62));
+}
+.garland-corner--top-left { top: 0; left: 0; }
+.garland-corner--top-right { top: 0; right: 0; }
+.garland-corner--bottom-left { bottom: 0; left: 0; }
+.garland-corner--bottom-right { right: 0; bottom: 0; }
+@media (max-width: 768px) {
+  .garland-corner {
+    width: clamp(165px, 48vw, 330px);
+    opacity: .96;
+  }
+}
 </style>
 </head>
 <body>
+
+<div class="garland-decor" aria-hidden="true">
+  <img class="garland-corner garland-corner--top-left" src="/images/garland-top-left-overlay.png" alt="" />
+  <img class="garland-corner garland-corner--top-right" src="/images/garland-top-right-overlay.png" alt="" />
+  <img class="garland-corner garland-corner--bottom-left" src="/images/garland-bottom-left-overlay.png" alt="" />
+  <img class="garland-corner garland-corner--bottom-right" src="/images/garland-bottom-right-overlay.png" alt="" />
+</div>
 <header class="header" id="header">
 <div class="header__container container">
 <a href="index.html" class="header__brand">
-<img src="images/logo_radio.png" alt="Radio del Bosque, La Plata, Buenos Aires, Argentina" class="header__logo" width="48" height="48" />
+<img src="https://radiodelbosquelp.com.ar/images/logo_radio.png" alt="Radio del Bosque, La Plata, Buenos Aires, Argentina" class="header__logo" width="48" height="48" />
 <div class="header__brand-text">
 <span class="header__name">Radio del Bosque</span>
 <span class="header__location">La Plata · Buenos Aires · Argentina</span>
@@ -982,13 +1016,13 @@ grid-template-columns: 1fr;
 <span class="hero__live-dot"></span>
 <span>TRANSMISIÓN ACTIVA 24/7</span>
 </div>
-<img src="images/logo_radio.png" alt="Radio del Bosque, La Plata, Buenos Aires, Argentina" class="hero__logo-top" />
+<img src="https://radiodelbosquelp.com.ar/images/logo_radio.png" alt="Radio del Bosque, La Plata, Buenos Aires, Argentina" class="hero__logo-top" />
 <h1 class="hero__title">
 <span class="hero__title-line">RADIO DEL</span>
 <span class="hero__title-line hero__title-line--accent">BOSQUE</span>
 </h1>
 <p class="hero__subtitle">La Plata · Buenos Aires · Argentina</p>
-<p class="hero__studio">Estudio Marta Navarro</p>
+<p class="hero__studio">Estás en casa</p>
 <div class="radio-player-slot">
 <div class="radio-player-widget" id="radioPlayerWidget">
 <div class="rp-autoplay-fallback" id="autoplayFallback">
@@ -1016,10 +1050,10 @@ Escuchar en vivo
 </div>
 <a href="marcas.html" class="hero__brands-title">Confían en Nosotros</a>
 <div class="hero__brands-gallery" aria-label="Marcas que confían en Radio del Bosque">
-<button class="hero__brand-thumb" type="button" data-image="images/escuela.png" data-title="Escuela de Oratoria Moderna y Locución Profesional" data-description="Formación integral para comunicar con seguridad, claridad y presencia."><img src="images/escuela.png" alt="Escuela de Oratoria Moderna y Locución Profesional" loading="lazy" /></button>
-<button class="hero__brand-thumb" type="button" data-image="images/diario.png" data-title="El Diario Guaraní" data-description="Un medio de comunicación que informa, acompaña y conecta a la comunidad con las noticias de la región."><img src="images/diario.png" alt="El Diario Guaraní" loading="lazy" /></button>
-<button class="hero__brand-thumb" type="button" data-image="images/campaña.png" data-title="Campaña" data-description="Una propuesta que cuenta con el acompañamiento de Radio del Bosque para acercar su mensaje a nuestra audiencia."><img src="images/campaña.png" alt="Campaña" loading="lazy" /></button>
-<button class="hero__brand-thumb" type="button" data-image="images/rockefeller-seguridad.png" data-title="Rockefeller Seguridad" data-description="Rockefeller Seguridad acompaña a hogares, comercios y espacios de trabajo con soluciones de protección que integran alarmas, cámaras y monitoreo. Una propuesta orientada a la prevención, el control y la tranquilidad de cada comunidad."><img src="images/rockefeller-seguridad.png" alt="Rockefeller Seguridad: alarmas, cámaras y monitoreo" loading="lazy" /></button>
+<button class="hero__brand-thumb" type="button" data-image="https://radiodelbosquelp.com.ar/images/escuela.png" data-title="Escuela de Oratoria Moderna y Locución Profesional" data-description="Formación integral para comunicar con seguridad, claridad y presencia."><img src="https://radiodelbosquelp.com.ar/images/escuela.png" alt="Escuela de Oratoria Moderna y Locución Profesional" loading="lazy" /></button>
+<button class="hero__brand-thumb" type="button" data-image="https://radiodelbosquelp.com.ar/images/diario.png" data-title="El Diario Guaraní" data-description="Un medio de comunicación que informa, acompaña y conecta a la comunidad con las noticias de la región."><img src="https://radiodelbosquelp.com.ar/images/diario.png" alt="El Diario Guaraní" loading="lazy" /></button>
+<button class="hero__brand-thumb" type="button" data-image="https://radiodelbosquelp.com.ar/images/campaña.png" data-title="Campaña" data-description="Una propuesta que cuenta con el acompañamiento de Radio del Bosque para acercar su mensaje a nuestra audiencia."><img src="https://radiodelbosquelp.com.ar/images/campaña.png" alt="Campaña" loading="lazy" /></button>
+<button class="hero__brand-thumb" type="button" data-image="https://radiodelbosquelp.com.ar/images/rockefeller-seguridad.png" data-title="Rockefeller Seguridad" data-description="Rockefeller Seguridad acompaña a hogares, comercios y espacios de trabajo con soluciones de protección que integran alarmas, cámaras y monitoreo. Una propuesta orientada a la prevención, el control y la tranquilidad de cada comunidad."><img src="https://radiodelbosquelp.com.ar/images/rockefeller-seguridad.png" alt="Rockefeller Seguridad: alarmas, cámaras y monitoreo" loading="lazy" /></button>
 </div>
 <div class="hero-brands-lightbox" id="heroBrandsLightbox" role="dialog" aria-modal="true" aria-labelledby="heroBrandsTitle" aria-hidden="true">
 <div class="hero-brands-lightbox__box">
@@ -1087,7 +1121,7 @@ Transmitimos en vivo desde el Estudio Marta Navarro en La Plata, Buenos Aires, A
 </div>
 <div class="about-image">
 <div class="about-image__frame">
-<img src="images/martita.png" alt="Estudio Marta Navarro" loading="lazy" />
+<img src="https://radiodelbosquelp.com.ar/images/martita.png" alt="Estudio Marta Navarro" loading="lazy" />
 <div class="about-image__caption">Estudio Marta Navarro</div>
 </div>
 </div>
@@ -1103,20 +1137,20 @@ Transmitimos en vivo desde el Estudio Marta Navarro en La Plata, Buenos Aires, A
 <p class="section-subtitle">Un recorrido visual por los espacios de Radio del Bosque.</p>
 </div>
 <div class="studio-thumbs" aria-label="Imágenes de nuestro estudio">
-<button class="studio-thumb" type="button" data-image="images/estudio1.png" data-title="ESTUDIO 1" data-description="Nuestro espacio de estudio, producción y transmisión en Radio del Bosque." aria-label="Ver imagen del estudio 1">
-<img src="images/estudio1.png" alt="ESTUDIO 1" loading="lazy" />
+<button class="studio-thumb" type="button" data-image="https://radiodelbosquelp.com.ar/images/estudio1.png" data-title="ESTUDIO 1" data-description="Nuestro espacio de estudio, producción y transmisión en Radio del Bosque." aria-label="Ver imagen del estudio 1">
+<img src="https://radiodelbosquelp.com.ar/images/estudio1.png" alt="ESTUDIO 1" loading="lazy" />
 </button>
-<button class="studio-thumb" type="button" data-image="images/estudio2.png" data-title="ESTUDIO 2" data-description="Otro ángulo de nuestro espacio de trabajo y transmisión radial." aria-label="Ver imagen del estudio 2">
-<img src="images/estudio2.png" alt="ESTUDIO 2" loading="lazy" />
+<button class="studio-thumb" type="button" data-image="https://radiodelbosquelp.com.ar/images/estudio2.png" data-title="ESTUDIO 2" data-description="Otro ángulo de nuestro espacio de trabajo y transmisión radial." aria-label="Ver imagen del estudio 2">
+<img src="https://radiodelbosquelp.com.ar/images/estudio2.png" alt="ESTUDIO 2" loading="lazy" />
 </button>
-<button class="studio-thumb" type="button" data-image="images/estudio3.png" data-title="ESTUDIO 3" data-description="Una vista más de las instalaciones que forman parte de Radio del Bosque." aria-label="Ver imagen del estudio 3">
-<img src="images/estudio3.png" alt="ESTUDIO 3" loading="lazy" />
+<button class="studio-thumb" type="button" data-image="https://radiodelbosquelp.com.ar/images/estudio3.png" data-title="ESTUDIO 3" data-description="Una vista más de las instalaciones que forman parte de Radio del Bosque." aria-label="Ver imagen del estudio 3">
+<img src="https://radiodelbosquelp.com.ar/images/estudio3.png" alt="ESTUDIO 3" loading="lazy" />
 </button>
-<button class="studio-thumb" type="button" data-image="images/control.png" data-title="CONTROL" data-description="La cabina de control desde donde se coordina el sonido y la transmisión de Radio del Bosque." aria-label="Ver imagen del control">
-<img src="images/control.png" alt="CONTROL" loading="lazy" />
+<button class="studio-thumb" type="button" data-image="https://radiodelbosquelp.com.ar/images/control.png" data-title="CONTROL" data-description="La cabina de control desde donde se coordina el sonido y la transmisión de Radio del Bosque." aria-label="Ver imagen del control">
+<img src="https://radiodelbosquelp.com.ar/images/control.png" alt="CONTROL" loading="lazy" />
 </button>
-<button class="studio-thumb" type="button" data-image="images/discoteca.png" data-title="DISCOTECA" data-description="El espacio donde se organiza la música y el material sonoro de nuestra programación." aria-label="Ver imagen de la discoteca">
-<img src="images/discoteca.png" alt="DISCOTECA" loading="lazy" />
+<button class="studio-thumb" type="button" data-image="https://radiodelbosquelp.com.ar/images/discoteca.png" data-title="DISCOTECA" data-description="El espacio donde se organiza la música y el material sonoro de nuestra programación." aria-label="Ver imagen de la discoteca">
+<img src="https://radiodelbosquelp.com.ar/images/discoteca.png" alt="DISCOTECA" loading="lazy" />
 </button>
 </div>
 </div>
@@ -1158,7 +1192,7 @@ Transmitimos en vivo desde el Estudio Marta Navarro en La Plata, Buenos Aires, A
 </a>
 <a href="https://www.youtube.com/@radiodelbosquepatagonia" target="_blank" rel="noopener noreferrer" class="contact-card">
 <div class="contact-card__icon">
-<img src="images/icon_youtube.png" alt="YouTube" style="width: 24px; height: 24px; object-fit: contain;" />
+<img src="https://radiodelbosquelp.com.ar/images/icon_youtube.png" alt="YouTube" style="width: 24px; height: 24px; object-fit: contain;" />
 </div>
 <div class="contact-card__info">
 <span class="contact-card__label">YouTube</span>
@@ -1179,7 +1213,7 @@ Enviar mensaje por WhatsApp
 <div class="container">
 <div class="footer-grid">
 <div class="footer-brand">
-<img src="images/logo_radio.png" alt="Radio del Bosque, La Plata, Buenos Aires, Argentina" class="footer__logo" width="64" height="64" loading="lazy" />
+<img src="https://radiodelbosquelp.com.ar/images/logo_radio.png" alt="Radio del Bosque, La Plata, Buenos Aires, Argentina" class="footer__logo" width="64" height="64" loading="lazy" />
 <h3 class="footer__name">Radio del Bosque, La Plata, Buenos Aires, Argentina</h3>
 <p class="footer__desc">Emisora digital independiente de La Plata, Buenos Aires, Argentina. Música, cultura, información y entretenimiento las 24 horas.</p>
 </div>
@@ -1223,7 +1257,7 @@ Enviar mensaje por WhatsApp
 <div class="donate-modal" id="donateModal">
 <button class="donate-modal__close" id="donateClose" aria-label="Cerrar">✕</button>
 <div class="donate-modal__inner">
-<img src="images/promo.png" alt="Ayudanos a mantener viva Radio del Bosque - Escaneá el código QR para colaborar" />
+<img src="https://radiodelbosquelp.com.ar/images/promo.png" alt="Ayudanos a mantener viva Radio del Bosque - Escaneá el código QR para colaborar" />
 <p class="donate-modal__hint">Escaneá el código QR con tu celular</p>
 </div>
 </div>

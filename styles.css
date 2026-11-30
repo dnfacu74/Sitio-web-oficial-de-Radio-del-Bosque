@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #020a05; }
+body { overflow-x: hidden; }
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  overflow: hidden;
+  line-height: 0;
+  background: #031008;
+}
+.artwork {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.twinkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* Pequeños destellos superpuestos a las luces de las guirnaldas. */
+.bulb {
+  position: absolute;
+  width: clamp(3px, .48vw, 8px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff8c9;
+  box-shadow: 0 0 5px 2px #ffd45b, 0 0 13px 5px rgba(255,184,35,.8), 0 0 24px 8px rgba(255,160,20,.35);
+  opacity: .18;
+  transform: scale(.72);
+  animation: blink var(--duration, 1.8s) ease-in-out var(--delay, 0s) infinite;
+}
+.bulb::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: rgba(255,213,92,.2);
+  filter: blur(5px);
+}
+@keyframes blink {
+  0%, 100% { opacity: .18; transform: scale(.72); filter: brightness(.8); }
+  42% { opacity: 1; transform: scale(1.18); filter: brightness(1.5); }
+  58% { opacity: .72; transform: scale(1); filter: brightness(1.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bulb { animation: none; opacity: .75; }
+}

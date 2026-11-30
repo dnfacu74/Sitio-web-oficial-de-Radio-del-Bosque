@@ -1,15 +1,11 @@
-# Radio del Bosque - Navidad
+# Radio del Bosque — Diseño navideño
 
-Diseño navideño para GitHub Pages: fondo verde oscuro, logo con aro dorado luminoso, luces animadas, guirnaldas y reproductor.
+## Publicación en GitHub Pages
+1. Descomprimí el ZIP.
+2. Subí `index.html`, `styles.css`, `script.js` y la carpeta `assets` al directorio raíz del repositorio.
+3. Confirmá el commit.
+4. En GitHub: Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
 
-## Publicación
-Subí el contenido completo de esta carpeta al repositorio, conservando `assets/logo.png`.
+La página utiliza la captura de diseño entregada como arte principal para conservar exactamente la composición, el logo, las guirnaldas y el reproductor. Los destellos superpuestos se encienden y apagan mediante CSS/JavaScript.
 
-## Streaming
-Editá `script.js` y asigná la URL directa del audio a `STREAM_URL`.
-
-## Archivos
-- `index.html`: página
-- `styles.css`: estilos, guirnaldas y animaciones
-- `script.js`: audio y luces del logo
-- `assets/logo.png`: logo
+Para que el reproductor transmita audio real, hace falta integrar el streaming en el diseño original; esta captura por sí sola es una imagen y no contiene controles funcionales.

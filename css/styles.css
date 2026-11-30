@@ -585,3 +585,42 @@ body {
   .footer-brand { align-items: center; text-align: center; }
   .footer__desc { max-width: 100%; }
 }
+
+/* DECORACIÓN NAVIDEÑA — utiliza las guirnaldas reales de la referencia enviada */
+.garland-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  overflow: hidden;
+}
+.garland-corner {
+  position: absolute;
+  width: clamp(220px, 33vw, 500px);
+  max-width: 52vw;
+  height: auto;
+  opacity: .94;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .62));
+}
+.garland-corner--top-left { top: 0; left: 0; }
+.garland-corner--top-right { top: 0; right: 0; }
+.garland-corner--bottom-left { bottom: 14px; left: 0; }
+.garland-corner--bottom-right { right: 0; bottom: 14px; }
+.garland-corner--bottom-left {
+  transform: scaleX(1.12);
+  transform-origin: left bottom;
+}
+.garland-corner--bottom-right {
+  transform: scaleX(1.12);
+  transform-origin: right bottom;
+}
+@media (max-width: 768px) {
+  .garland-corner {
+    width: clamp(165px, 48vw, 330px);
+    opacity: .96;
+  }
+  .garland-corner--bottom-left { bottom: 8px; }
+  .garland-corner--bottom-right { bottom: 8px; }
+  .garland-corner--bottom-left,
+  .garland-corner--bottom-right { transform: scaleX(1.06); }
+}
